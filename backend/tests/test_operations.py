@@ -1,36 +1,5 @@
-from factories import create_blogger, create_fund
+from factories import create_blogger, create_fund, create_operation
 
-def create_operation(
-    client,
-    blogger_id,
-    fund_id,
-    operation_type="buy",
-    operation_date="2020-01-02",
-    shares=100,
-    amount=1300,
-    remark=None
-):
-    payload = {
-        "blogger_id": blogger_id,
-        "fund_id": fund_id,
-        "operation_type": operation_type,
-        "operation_date": operation_date,
-        "amount": amount
-    }
-
-    if shares is not None:
-        payload["shares"] = shares
-
-    if remark is not None:
-        payload["remark"] = remark
-
-    response = client.post("/api/v1/operations", json=payload)
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
 
 def test_create_buy_operation(client):
     blogger = create_blogger(client, name="买入测试博主")
@@ -206,7 +175,7 @@ def test_create_operation_with_missing_fund(client):
 
 def test_list_operation_returns_created_operation(client):
     blogger = create_blogger(client, name="查询列表博主")
-    fund = create_fund(client, name="查询列表基金", fund_code="OP0000009")
+    fund = create_fund(client, name="查询列表基金", fund_code="OP000009")
     create_operation(
         client,
         blogger_id=blogger["blogger_id"],
@@ -358,7 +327,7 @@ def test_delete_operation_with_invalid_id(client):
 
 def test_delete_blogger_removes_operations(client):
     blogger = create_blogger(client, name="级联删除博主")
-    fund = create_fund(client, name="级联删除博主", fund_code="OP000014")
+    fund = create_fund(client, name="级联删除基金", fund_code="OP000014")
     create_operation(
         client, 
         blogger_id=blogger["blogger_id"],

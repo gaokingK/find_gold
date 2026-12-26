@@ -8,7 +8,7 @@ from app.utils.list_params import parse_list_query_params
 
 initial_positions_bp = Blueprint("initial_positions", __name__)
 
-
+# 基础参数解析与校验工具，目的是为了将初始数据经过校验看是否为正确的
 def parse_positive_int(value):
     if isinstance(value, bool):
         return None
@@ -320,7 +320,7 @@ def create_initial_position():
 
             if not check_fund_exists(cursor, payload["fund_id"]):
                 return error(
-                    code="FOUND_NOT_FOUND",
+                    code="FUND_NOT_FOUND",
                     message="基金不存在",
                     details=[],
                     http_status=404

@@ -95,6 +95,14 @@ def client(app):
 
 @pytest.fixture(autouse=True)
 def clean_db(prepare_test_database):
+    _truncate_tables()
+
+    yield
+
+    _truncate_tables()
+
+
+def _truncate_tables():
     conn = get_test_connection()
 
     try:
@@ -119,12 +127,9 @@ def clean_db(prepare_test_database):
     finally:
         conn.close()
 
-    yield
-    
 
 @pytest.fixture
 def create_fund(client):
     def _create_fund(name="测试基金", fund_code="TEST001"):
         return factory_create_fund(client, name, fund_code)
     return _create_fund
-        

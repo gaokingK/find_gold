@@ -1,22 +1,5 @@
-from factories import create_fund, create_blogger
+from factories import create_fund, create_blogger, create_initial_position
 
-def create_initial_position(client, blogger_id, fund_id, shares=12000, cost_amount=15600, record_date="2020-01-01"):
-    response = client.post(
-        "/api/v1/initial-positions",
-        json={
-            "blogger_id": blogger_id,
-            "fund_id": fund_id,
-            "shares": shares,
-            "cost_amount": cost_amount,
-            "record_date": record_date
-        }
-    )
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
 
 def test_create_initial_position_success(client):
     blogger = create_blogger(client, name="持仓博主")
@@ -116,7 +99,7 @@ def test_create_initial_position_with_missing_fund(client):
     body = response.get_json()
 
     assert response.status_code == 404
-    assert body["code"] == "FOUND_NOT_FOUND"
+    assert body["code"] == "FUND_NOT_FOUND"
 
 def test_create_initial_position_with_duplicate_data(client):
     blogger = create_blogger(client, name="重复持仓博主")

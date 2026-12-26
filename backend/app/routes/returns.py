@@ -270,7 +270,7 @@ def get_blogger_fund_return(blogger_id, fund_id):
 
             if fund is None:
                 return error(
-                    code="FOUND_NOT_FOUND",
+                    code="FUND_NOT_FOUND",
                     message="基金不存在，或该博主未持有该基金",
                     details=[],
                     http_status=404
@@ -311,7 +311,7 @@ def get_blogger_fund_return(blogger_id, fund_id):
 
             if matched_item is None:
                 return error(
-                    code="FUND_NOT_FOUDN",
+                    code="FUND_NOT_FOUND",
                     message="基金不存在，或该博主未持该基金",
                     details=[],
                     http_status=404

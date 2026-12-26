@@ -1,89 +1,9 @@
-def create_blogger(client, name="快照博主"):
-    response = client.post(
-        "/api/v1/bloggers",
-        json={
-            "name": name,
-            "sector": "成长股",
-            "observe_start_date": "2026-01-01"
-        }
-    )
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
-
-
-def create_fund(client, name="快照基金", fund_code="SNAP000001"):
-    response = client.post(
-        "/api/v1/funds",
-        json={
-            "name": name,
-            "fund_code": fund_code
-        }
-    )
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
-
-
-def create_initial_position(
-        client,
-        blogger_id,
-        fund_id,
-        shares=12000,
-        cost_amount=15600,
-        record_date="2026-01-01"
-): 
-    response = client.post(
-        "/api/v1/initial-positions",
-        json={
-            "blogger_id": blogger_id,
-            "fund_id": fund_id,
-            "shares": shares,
-            "cost_amount": cost_amount,
-            "record_date": record_date
-        }
-    )
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
-
-
-def create_operation(
-        client,
-        blogger_id,
-        fund_id,
-        operation_type,
-        operation_date,
-        shares=None,
-        amount=0
-):
-    payload = {
-        "blogger_id": blogger_id,
-        "fund_id": fund_id,
-        "operation_type": operation_type,
-        "operation_date": operation_date,
-        "amount": amount
-    }
-
-    if shares is not None:
-        payload["shares"] = shares
-
-    response = client.post("/api/v1/operations", json=payload)
-    body = response.get_json()
-
-    assert response.status_code == 200
-    assert body["code"] == 0
-
-    return body["data"]
+from factories import (
+    create_operation, 
+    create_blogger,
+    create_fund,
+    create_initial_position,
+)
 
 
 def get_snapshot(client, blogger_id, snapshot_date=None):
